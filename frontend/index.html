@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalkWithMe — Transcript Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Transcript Analyzer</h1>
+            <p class="subtitle">Paste a sales call transcript to extract insights</p>
+        </header>
+
+        <section class="input-section">
+            <textarea
+                id="transcript"
+                placeholder="[Rep]: Hi Sarah, thanks for joining today...&#10;[Customer]: Honestly onboarding has been rough..."
+                rows="10"
+            ></textarea>
+            <button id="analyze-btn">Analyze Transcript</button>
+        </section>
+
+        <div id="error-banner" class="error-banner hidden"></div>
+
+        <section id="results" class="results hidden">
+            <div class="card">
+                <h2>Summary</h2>
+                <p id="summary"></p>
+            </div>
+
+            <div class="card">
+                <h2>Win Probability</h2>
+                <div class="prob-row">
+                    <div class="prob-bar-track">
+                        <div id="prob-bar" class="prob-bar"></div>
+                    </div>
+                    <span id="prob-label" class="prob-label"></span>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <h2>Pain Points</h2>
+                    <ul id="pain-points"></ul>
+                </div>
+                <div class="card">
+                    <h2>Objections</h2>
+                    <ul id="objections"></ul>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <h2>Next Action</h2>
+                    <p id="next-action"></p>
+                </div>
+                <div class="card">
+                    <h2>Sentiment</h2>
+                    <div class="sentiment-row">
+                        <span class="sentiment-label">Rep</span>
+                        <span id="sentiment-rep" class="sentiment-badge"></span>
+                    </div>
+                    <div class="sentiment-row">
+                        <span class="sentiment-label">Customer</span>
+                        <span id="sentiment-customer" class="sentiment-badge"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
